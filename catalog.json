@@ -1,31 +1,30 @@
 {
   "schema_version": 1,
   "description": "Official PELDRUN Extension (MCP) catalog. Fetched remotely by PELDRUN instances via the PELDRUN_EXTENSION_CATALOG_URL environment variable.",
-  "updated_at": "2026-12-09T00:00:00+00:00",
+  "updated_at": "2026-12-08T21:01:42+00:00",
   "items": [
-
     {
-  "schema_version": 1,
-  "description": "Catalog entry for extension 'chrome_devtools'.",
-  "updated_at": "2026-12-08T20:30:17Z",
-  "items": [
+      "schema_version": 1,
+      "description": "Catalog entry for extension 'chrome_devtools'.",
+      "updated_at": "2026-12-08T20:30:17Z",
+      "items": [
         {
-        "id": "chrome_devtools",
-        "name": "Chrome DevTools",
-        "version": "1.0.0",
-        "description": "Control and inspect a live Chrome browser: reliable automation, network/console debugging, and performance traces.",
-        "download_url": "https://github.com/peldrun-extensions/chrome-devtools-mcp/releases/download/v1.0.1/chrome_devtools-1.0.1.zip",
-        "checksum_sha256": "cbd7100db20f9fe3dc764bbfeafae05ae2b00a889393d569fb9ba4eff3e91797",
-        "transport": "stdio",
-        "auth_strategy": "none",
-        "trust": "community",
-        "stability": "stable",
-        "release_date": "2026-12-08",
-        "install_kind": "config",
-        "display_name": "Chrome DevTools MCP",
-        "runtime": "node",
-        "command_preview": "npx -y chrome-devtools-mcp@1.15.0",
-        "tools_preview": [
+          "id": "chrome_devtools",
+          "name": "Chrome DevTools",
+          "version": "1.0.0",
+          "description": "Control and inspect a live Chrome browser: reliable automation, network/console debugging, and performance traces.",
+          "download_url": "https://github.com/peldrun-extensions/chrome-devtools-mcp/releases/download/v1.0.1/chrome_devtools-1.0.1.zip",
+          "checksum_sha256": "cbd7100db20f9fe3dc764bbfeafae05ae2b00a889393d569fb9ba4eff3e91797",
+          "transport": "stdio",
+          "auth_strategy": "none",
+          "trust": "community",
+          "stability": "stable",
+          "release_date": "2026-12-08",
+          "install_kind": "config",
+          "display_name": "Chrome DevTools MCP",
+          "runtime": "node",
+          "command_preview": "npx -y chrome-devtools-mcp@1.15.0",
+          "tools_preview": [
             "take_snapshot",
             "take_screenshot",
             "click",
@@ -44,8 +43,8 @@
             "lighthouse_audit",
             "emulate",
             "resize_page"
-        ],
-        "tags": [
+          ],
+          "tags": [
             "browser",
             "chrome",
             "devtools",
@@ -54,29 +53,92 @@
             "automation",
             "testing",
             "network"
-        ],
-        "install_warnings": [
+          ],
+          "install_warnings": [
             "Launches a real Google Chrome instance. Visited pages execute arbitrary web content; avoid sensitive data in the automated browser.",
             "Requires Node.js (20.19+ / 22.12+ / 23+) and Google Chrome (current stable) on the host. The npm package is downloaded on first run.",
             "Usage statistics are enabled by default (Google). Set CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS=1 to opt out. Performance tools may query the Google CrUX API; disable with --no-performance-crux."
-        ],
-        "icon": "chrome",
-        "icon_type": "name",
-        "brand_color": "#4285F4",
-        "author": "PELDRUN Community",
-        "author_url": "https://github.com/peldrun-extensions/chrome-devtools-mcp",
-        "developer": {
+          ],
+          "icon": "chrome",
+          "icon_type": "name",
+          "brand_color": "#4285F4",
+          "author": "PELDRUN Community",
+          "author_url": "https://github.com/peldrun-extensions/chrome-devtools-mcp",
+          "developer": {
             "name": "PELDRUN Community",
             "url": "https://github.com/peldrun-extensions/chrome-devtools-mcp"
-        },
-        "repository_url": "https://github.com/peldrun-extensions/chrome-devtools-mcp",
-        "homepage": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
-        "docs_url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/tool-reference.md",
-        "license": "Apache-2.0"
+          },
+          "repository_url": "https://github.com/peldrun-extensions/chrome-devtools-mcp",
+          "homepage": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+          "docs_url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/tool-reference.md",
+          "license": "Apache-2.0"
         }
-    ]
+      ]
+    },
+    {
+      "id": "chrome_devtools",
+      "name": "Chrome DevTools",
+      "version": "1.0.1",
+      "description": "Control and inspect a live Chrome browser: reliable automation, network/console debugging, and performance traces.",
+      "download_url": "https://github.com/peldrun-extensions/chrome-devtools-mcp/releases/download/v1.0.1/chrome_devtools-1.0.1.zip",
+      "checksum_sha256": "cbd7100db20f9fe3dc764bbfeafae05ae2b00a889393d569fb9ba4eff3e91797",
+      "transport": "stdio",
+      "auth_strategy": "none",
+      "trust": "community",
+      "stability": "stable",
+      "release_date": "2026-12-08",
+      "install_kind": "config",
+      "display_name": "Chrome DevTools MCP",
+      "runtime": "node",
+      "command_preview": "npx -y chrome-devtools-mcp@1.15.0",
+      "tools_preview": [
+        "take_snapshot",
+        "take_screenshot",
+        "click",
+        "fill",
+        "fill_form",
+        "navigate_page",
+        "new_page",
+        "list_pages",
+        "evaluate_script",
+        "list_console_messages",
+        "list_network_requests",
+        "get_network_request",
+        "performance_start_trace",
+        "performance_stop_trace",
+        "performance_analyze_insight",
+        "lighthouse_audit",
+        "emulate",
+        "resize_page"
+      ],
+      "tags": [
+        "browser",
+        "chrome",
+        "devtools",
+        "debugging",
+        "performance",
+        "automation",
+        "testing",
+        "network"
+      ],
+      "install_warnings": [
+        "Launches a real Google Chrome instance. Visited pages execute arbitrary web content; avoid sensitive data in the automated browser.",
+        "Requires Node.js (20.19+ / 22.12+ / 23+) and Google Chrome (current stable) on the host. The npm package is downloaded on first run.",
+        "Usage statistics are enabled by default (Google). Set CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS=1 to opt out. Performance tools may query the Google CrUX API; disable with --no-performance-crux."
+      ],
+      "icon": "chrome",
+      "icon_type": "name",
+      "brand_color": "#4285F4",
+      "author": "PELDRUN Community",
+      "author_url": "https://github.com/peldrun-extensions/chrome-devtools-mcp",
+      "developer": {
+        "name": "PELDRUN Community",
+        "url": "https://github.com/peldrun-extensions/chrome-devtools-mcp"
+      },
+      "repository_url": "https://github.com/peldrun-extensions/chrome-devtools-mcp",
+      "homepage": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "docs_url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/tool-reference.md",
+      "license": "Apache-2.0"
     }
-
-
   ]
 }
