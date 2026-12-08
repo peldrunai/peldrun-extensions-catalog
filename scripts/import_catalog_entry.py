@@ -112,6 +112,21 @@ def _validate_entry(entry: Any) -> Dict[str, Any]:
     return entry
 
 
+def _sanitize_items(items: list) -> list:
+    """Flatten nested catalog objects and drop invalid items to self-heal corrupted files."""
+    clean_items = []
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        # If this item is a nested catalog, extract its items recursively
+        if "items" in item and isinstance(item["items"], list):
+            clean_items.extend(_sanitize_items(item["items"]))
+        # Keep only valid extension entries
+        elif isinstance(item.get("id"), str) and item["id"].strip():
+            clean_items.append(item)
+    return clean_items
+
+
 def _load_catalog(path: Path) -> Dict[str, Any]:
     if not path.is_file():
         raise RuntimeError(f"Catalog not found: {path}")
@@ -123,6 +138,9 @@ def _load_catalog(path: Path) -> Dict[str, Any]:
         raise RuntimeError(f"Catalog at {path} must be a JSON object.")
     if "items" not in data or not isinstance(data["items"], list):
         raise RuntimeError(f"Catalog at {path} has no 'items' array.")
+
+    # Sanitize: flatten nested catalogs and remove invalid entries
+    data["items"] = _sanitize_items(data["items"])
     return data
 
 
@@ -139,17 +157,23 @@ def _write_catalog(path: Path, data: Dict[str, Any]) -> None:
 def _merge(catalog: Dict[str, Any], entry: Dict[str, Any], *, touch_timestamp: bool) -> str:
     """Merge entry into catalog['items']; return 'replaced' or 'added'."""
     entry_id = entry["id"]
-    items = catalog["items"]
-    replaced = False
-    for idx, existing in enumerate(items):
-        if isinstance(existing, dict) and existing.get("id") == entry_id:
-            items[idx] = entry
-            replaced = True
-            break
-    if not replaced:
-        items.append(entry)
+    original_items = catalog["items"]
+
+    # Filter out ALL existing entries with the same ID to prevent duplicates
+    new_items = [
+        item for item in original_items
+        if not (isinstance(item, dict) and item.get("id") == entry_id)
+    ]
+
+    replaced = len(new_items) < len(original_items)
+
+    # Append the new entry
+    new_items.append(entry)
+    catalog["items"] = new_items
+
     if touch_timestamp:
         catalog["updated_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+
     return "replaced" if replaced else "added"
 
 
