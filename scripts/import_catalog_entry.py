@@ -83,9 +83,29 @@ def _fetch_json(url: str) -> Dict[str, Any]:
 
 
 def _validate_entry(entry: Any) -> Dict[str, Any]:
-    """Ensure the parsed entry is an object with a non-empty string ``id``."""
+    """Ensure the parsed entry is a single catalog entry with a non-empty ``id``.
+
+    Accepts two shapes:
+      1. A single entry object:  {"id": "...", "version": "...", ...}
+      2. A full catalog object:  {"schema_version": 1, "items": [{...}, ...]}
+         In this case the first item is extracted. This tolerates publishers
+         that accidentally upload the entire catalog file instead of a single
+         catalog-entry.json.
+    """
     if not isinstance(entry, dict):
         raise RuntimeError(f"Entry must be a JSON object, got {type(entry).__name__}")
+
+    # Shape 2: full catalog -> extract the first item.
+    items = entry.get("items")
+    if isinstance(items, list):
+        if not items:
+            raise RuntimeError("Entry contains an empty 'items' array.")
+        first = items[0]
+        if not isinstance(first, dict):
+            raise RuntimeError("First item in 'items' must be a JSON object.")
+        entry = first
+
+    # Shape 1 (or extracted): validate the single entry.
     entry_id = entry.get("id")
     if not isinstance(entry_id, str) or not entry_id.strip():
         raise RuntimeError("Entry is missing a non-empty string 'id' field.")
