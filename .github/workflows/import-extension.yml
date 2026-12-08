@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout catalog repository
-        uses: actions/checkout@v6.0.3 
+        uses: actions/checkout@v7.0.1 
 
       - name: Setup Python
         uses: actions/setup-python@v5
