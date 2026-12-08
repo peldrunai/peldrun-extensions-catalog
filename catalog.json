@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "description": "Official PELDRUN Extension (MCP) catalog. Fetched remotely by PELDRUN instances via the PELDRUN_EXTENSION_CATALOG_URL environment variable.",
+  "updated_at": "2026-12-09T00:00:00+00:00",
+  "items": [
+
+  ]
+}
